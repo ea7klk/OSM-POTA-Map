@@ -82,7 +82,11 @@ The production image is built and pushed by the GitHub Actions workflow in
 `release/vX.Y.Z` builds and publishes a multi-architecture image to GHCR and
 creates the matching GitHub release.
 
-The deployment is managed by Fleet from `fleet/potamap/resources.yaml`. After a
+The deployment is registered by `spainip/infra` in the `ea7klk` Fleet
+workspace and managed from `fleet/potamap/resources.yaml`. Production follows
+`main`; the separate test registration follows `develop`. See
+[`fleet-bootstrap/README.md`](fleet-bootstrap/README.md) for registration and
+shared-storage ownership. After a
 successful build, update the image there to the immutable GHCR digest and merge
 or push that manifest change to `main`. Fleet then rolls out the new image. The
 Deployment uses two replicas with `maxUnavailable: 0`, `maxSurge: 1`, readiness
