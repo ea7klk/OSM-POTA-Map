@@ -89,7 +89,7 @@
               },
               {
                 "name": "OVERPASS_URL",
-                "value": "https://api.spainip.es/v1/overpass/interpreter"
+                "value": "https://overpass-next.ea7klk.es/api/interpreter"
               }
             ]
           }
