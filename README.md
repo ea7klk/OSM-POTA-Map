@@ -62,11 +62,12 @@ image can be configured separately for test and production.
 
 ## Configuration
 
-The server accepts these environment variables:
+The nginx image accepts these environment variables; `server.js` is a local
+development server that reads the same ones.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `OVERPASS_URL` | `https://api.spainip.es/v1/overpass/interpreter` | External Overpass endpoint used by the map. |
+| `OVERPASS_URL` | `https://overpass-next.ea7klk.es/api/geojson` | GeoJSON endpoint the map reads. Must serve `/api/geojson`; an `/api/interpreter` value is rewritten to `/geojson` with a console warning. |
 | `POTA_CATALOGUE_URL` | `https://api.spainip.es/v1/pota/unmapped` | External active, unmapped-park endpoint. |
 | `POTA_NAMES_URL` | `https://api.spainip.es/v1/pota/names` | External official-name endpoint. |
 | `POTA_STATUS_URL` | `https://api.spainip.es/v1/pota/status` | External POTA active-status endpoint, queried with current mapped references. |

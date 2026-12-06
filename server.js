@@ -9,7 +9,9 @@ const MATOMO_URL = process.env.MATOMO_URL || '';
 const MATOMO_SITE_ID = process.env.MATOMO_SITE_ID || '';
 
 // Overpass URL configuration
-const OVERPASS_URL = process.env.OVERPASS_URL || 'https://api.spainip.es/v1/overpass/interpreter';
+// Map data comes from /api/geojson; the old gateway path served Overpass JSON
+// and was retired on 2026-12-06.
+const OVERPASS_URL = process.env.OVERPASS_URL || 'https://overpass-next.ea7klk.es/api/geojson';
 const POTA_CATALOGUE_URL = process.env.POTA_CATALOGUE_URL || 'https://api.spainip.es/v1/pota/unmapped';
 const POTA_NAMES_URL = process.env.POTA_NAMES_URL || 'https://api.spainip.es/v1/pota/names';
 const POTA_STATUS_URL = process.env.POTA_STATUS_URL || 'https://api.spainip.es/v1/pota/status';
