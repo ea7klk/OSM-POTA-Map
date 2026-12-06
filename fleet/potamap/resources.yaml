@@ -35,7 +35,7 @@
         "automountServiceAccountToken": false,
         "containers": [
           {
-            "image": "ghcr.io/ea7klk/osm-pota-map:v2.0.0",
+            "image": "ghcr.io/ea7klk/osm-pota-map:v2.0.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "potamap",
             "ports": [
@@ -89,7 +89,7 @@
               },
               {
                 "name": "OVERPASS_URL",
-                "value": "https://overpass-next.ea7klk.es/api/interpreter"
+                "value": "https://overpass-next.ea7klk.es/api/geojson"
               }
             ]
           }

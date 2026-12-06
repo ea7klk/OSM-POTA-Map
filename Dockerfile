@@ -16,7 +16,7 @@ COPY docker-entrypoint.d/40-generate-config.sh /docker-entrypoint.d/40-generate-
 ENV MATOMO_ENABLED=false
 ENV MATOMO_URL=
 ENV MATOMO_SITE_ID=
-ENV OVERPASS_URL=https://overpass-next.ea7klk.es/api/interpreter
+ENV OVERPASS_URL=https://overpass-next.ea7klk.es/api/geojson
 ENV POTA_CATALOGUE_URL=https://api.spainip.es/v1/pota/unmapped
 ENV POTA_NAMES_URL=https://api.spainip.es/v1/pota/names
 ENV POTA_STATUS_URL=https://api.spainip.es/v1/pota/status

@@ -632,11 +632,18 @@ function collectPotaRefsFromResponse(osmData) {
     return references;
 }
 
-// The GeoJSON endpoint sits beside the interpreter on the same host, so one
-// config value is enough: the map is never pointed at two different servers.
+// Map data comes from /api/geojson. The configured value should name that
+// endpoint; an /api/interpreter value is accepted and rewritten so an existing
+// deployment that has not been updated yet still works, and says so in the
+// console rather than silently doing the right thing.
 function geojsonEndpoint() {
-    const base = window.OVERPASS_URL || 'https://overpass-next.ea7klk.es/api/interpreter';
-    return String(base).replace(/\/interpreter\/?$/, '/geojson');
+    const base = String(window.OVERPASS_URL || 'https://overpass-next.ea7klk.es/api/geojson').replace(/\/$/, '');
+    if (/\/interpreter$/.test(base)) {
+        console.warn('OVERPASS_URL names /api/interpreter; using /api/geojson for map data. '
+            + 'Update the configuration to the GeoJSON endpoint.');
+        return base.replace(/\/interpreter$/, '/geojson');
+    }
+    return base;
 }
 
 function escapeHtml(value) {
