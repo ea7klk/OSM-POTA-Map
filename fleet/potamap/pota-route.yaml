@@ -18,7 +18,7 @@ metadata:
   name: potamap-pota-api
   namespace: potamap
 spec:
-  entryPoints: [web]
+  entryPoints: [websecure]
   routes:
     - kind: Rule
       match: Host(`potamap.ea7klk.es`) && PathPrefix(`/api/pota`)
