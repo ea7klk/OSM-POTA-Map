@@ -27,6 +27,16 @@ spec:
           env:
             - name: OVERPASS_URL
               value: https://overpass-next.ea7klk.es/api/interpreter
+            # Served by pota-api through this host's /api/pota route. The Fusio
+            # gateway these used to go through was decommissioned 2026-12-08.
+            - name: POTA_CATALOGUE_URL
+              value: https://potamap.test.ea7klk.es/api/pota/unmapped
+            - name: POTA_NAMES_URL
+              value: https://potamap.test.ea7klk.es/api/pota/names
+            - name: POTA_STATUS_URL
+              value: https://potamap.test.ea7klk.es/api/pota/status
+            - name: POTA_SPOTS_URL
+              value: https://potamap.test.ea7klk.es/api/pota/spots
           readinessProbe:
             httpGet:
               path: /
