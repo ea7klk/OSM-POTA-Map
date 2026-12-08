@@ -13,14 +13,14 @@ const {
 } = require('../spots');
 
 test('builds a spots API request with the current map bounds', () => {
-    const url = new URL(buildSpotsRequestUrl('https://api.spainip.es/v1/pota/spots', {
+    const url = new URL(buildSpotsRequestUrl('https://map.example/v1/pota/spots', {
         south: 40.1,
         west: -5.2,
         north: 41.3,
         east: -3.4
     }));
 
-    assert.equal(url.origin, 'https://api.spainip.es');
+    assert.equal(url.origin, 'https://map.example');
     assert.equal(url.pathname, '/v1/pota/spots');
     assert.deepEqual(Object.fromEntries(url.searchParams), {
         south: '40.1',

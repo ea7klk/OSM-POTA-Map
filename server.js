@@ -12,10 +12,13 @@ const MATOMO_SITE_ID = process.env.MATOMO_SITE_ID || '';
 // Map data comes from /api/geojson; the old gateway path served Overpass JSON
 // and was retired on 2026-12-06.
 const OVERPASS_URL = process.env.OVERPASS_URL || 'https://overpass-next.ea7klk.es/api/geojson';
-const POTA_CATALOGUE_URL = process.env.POTA_CATALOGUE_URL || 'https://api.spainip.es/v1/pota/unmapped';
-const POTA_NAMES_URL = process.env.POTA_NAMES_URL || 'https://api.spainip.es/v1/pota/names';
-const POTA_STATUS_URL = process.env.POTA_STATUS_URL || 'https://api.spainip.es/v1/pota/status';
-const POTA_SPOTS_URL = process.env.POTA_SPOTS_URL || 'https://api.spainip.es/v1/pota/spots';
+// Left empty on purpose: app.js then falls back to /api/pota/* on this page's
+// own origin. The previous defaults named the Fusio gateway, which was
+// decommissioned on 2026-12-08.
+const POTA_CATALOGUE_URL = process.env.POTA_CATALOGUE_URL || '';
+const POTA_NAMES_URL = process.env.POTA_NAMES_URL || '';
+const POTA_STATUS_URL = process.env.POTA_STATUS_URL || '';
+const POTA_SPOTS_URL = process.env.POTA_SPOTS_URL || '';
 
 app.use(express.static(path.join(__dirname, '.')));
 
