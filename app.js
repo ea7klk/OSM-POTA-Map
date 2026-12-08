@@ -347,7 +347,7 @@ class OSM4Leaflet extends L.Layer {
     }
 
     async fetchCatalogueData(bounds) {
-        const catalogueUrl = new URL(window.POTA_CATALOGUE_URL || 'https://api.spainip.es/v1/pota/unmapped');
+        const catalogueUrl = new URL(window.POTA_CATALOGUE_URL || potaDefault('/api/pota/unmapped'));
         catalogueUrl.search = new URLSearchParams({
             south: bounds.south,
             west: bounds.west,
@@ -369,7 +369,7 @@ class OSM4Leaflet extends L.Layer {
     }
 
     async fetchNamesData(references) {
-        const namesUrl = new URL(window.POTA_NAMES_URL || 'https://api.spainip.es/v1/pota/names');
+        const namesUrl = new URL(window.POTA_NAMES_URL || potaDefault('/api/pota/names'));
         namesUrl.searchParams.set('references', [...references].join(','));
         const response = await fetch(namesUrl, {
             headers: { Accept: 'application/json' },
@@ -383,7 +383,7 @@ class OSM4Leaflet extends L.Layer {
     }
 
     async fetchStatusData(references) {
-        const statusUrl = new URL(window.POTA_STATUS_URL || 'https://api.spainip.es/v1/pota/status');
+        const statusUrl = new URL(window.POTA_STATUS_URL || potaDefault('/api/pota/status'));
         statusUrl.searchParams.set('references', [...references].join(','));
         const response = await fetch(statusUrl, {
             headers: { Accept: 'application/json' },
@@ -632,6 +632,14 @@ function collectPotaRefsFromResponse(osmData) {
     return references;
 }
 
+// The POTA endpoints default to this page's own origin. The map is deployed
+// behind an IngressRoute that serves /api/pota from the pota-api Service, so a
+// deployment that sets no POTA_* configuration still works, and no default
+// names a host that is not this one.
+function potaDefault(path) {
+    return new URL(path, window.location.origin).href;
+}
+
 // Map data comes from /api/geojson. The configured value should name that
 // endpoint; an /api/interpreter value is accepted and rewritten so an existing
 // deployment that has not been updated yet still works, and says so in the
@@ -717,7 +725,7 @@ class PotaSpotsLayer extends L.Layer {
     }
 
     async fetchSpotsData(bounds) {
-        const url = buildSpotsRequestUrl(window.POTA_SPOTS_URL || 'https://api.spainip.es/v1/pota/spots', {
+        const url = buildSpotsRequestUrl(window.POTA_SPOTS_URL || potaDefault('/api/pota/spots'), {
             south: bounds.south,
             west: bounds.west,
             north: bounds.north,
@@ -861,7 +869,7 @@ class PotaSpotsPanel extends L.Control {
     }
 
     async fetchSpotsData(bounds) {
-        const url = buildSpotsRequestUrl(window.POTA_SPOTS_URL || 'https://api.spainip.es/v1/pota/spots', bounds);
+        const url = buildSpotsRequestUrl(window.POTA_SPOTS_URL || potaDefault('/api/pota/spots'), bounds);
         const response = await fetch(url, {
             headers: { Accept: 'application/geo+json, application/json' },
             cache: 'no-store'

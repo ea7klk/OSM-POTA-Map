@@ -17,9 +17,9 @@ ENV MATOMO_ENABLED=false
 ENV MATOMO_URL=
 ENV MATOMO_SITE_ID=
 ENV OVERPASS_URL=https://overpass-next.ea7klk.es/api/geojson
-ENV POTA_CATALOGUE_URL=https://api.spainip.es/v1/pota/unmapped
-ENV POTA_NAMES_URL=https://api.spainip.es/v1/pota/names
-ENV POTA_STATUS_URL=https://api.spainip.es/v1/pota/status
-ENV POTA_SPOTS_URL=https://api.spainip.es/v1/pota/spots
+# The POTA endpoints default to this page's own origin (see app.js):
+# /api/pota/{unmapped,names,status,spots}. They were baked in as api.spainip.es
+# URLs until that gateway was decommissioned on 2026-12-08; a default that names
+# another host is a deployment waiting to break.
 
 EXPOSE 80

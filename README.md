@@ -65,13 +65,18 @@ image can be configured separately for test and production.
 The nginx image accepts these environment variables; `server.js` is a local
 development server that reads the same ones.
 
+The four `POTA_*` endpoints are served by the `pota-api` Service through an
+IngressRoute on the map's own host (`fleet/potamap/pota-route.yaml`), so leaving
+them unset is the normal case: the page falls back to `/api/pota/*` on its own
+origin. Setting them is only needed to point a build at a different deployment.
+
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OVERPASS_URL` | `https://overpass-next.ea7klk.es/api/geojson` | GeoJSON endpoint the map reads. Must serve `/api/geojson`; an `/api/interpreter` value is rewritten to `/geojson` with a console warning. |
-| `POTA_CATALOGUE_URL` | `https://api.spainip.es/v1/pota/unmapped` | External active, unmapped-park endpoint. |
-| `POTA_NAMES_URL` | `https://api.spainip.es/v1/pota/names` | External official-name endpoint. |
-| `POTA_STATUS_URL` | `https://api.spainip.es/v1/pota/status` | External POTA active-status endpoint, queried with current mapped references. |
-| `POTA_SPOTS_URL` | `https://api.spainip.es/v1/pota/spots` | External current-spots endpoint. |
+| `POTA_CATALOGUE_URL` | same origin, `/api/pota/unmapped` | Active, unmapped-park endpoint. |
+| `POTA_NAMES_URL` | same origin, `/api/pota/names` | Official-name endpoint. |
+| `POTA_STATUS_URL` | same origin, `/api/pota/status` | POTA active-status endpoint, queried with current mapped references. |
+| `POTA_SPOTS_URL` | same origin, `/api/pota/spots` | Current-spots endpoint. |
 | `MATOMO_ENABLED` | `false` | Enables Matomo tracking when set to `true`. |
 | `MATOMO_URL` | empty | Matomo base URL. |
 | `MATOMO_SITE_ID` | empty | Matomo site ID. |

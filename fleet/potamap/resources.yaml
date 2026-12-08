@@ -35,7 +35,7 @@
         "automountServiceAccountToken": false,
         "containers": [
           {
-            "image": "ghcr.io/ea7klk/osm-pota-map:v2.0.1",
+            "image": "ghcr.io/ea7klk/osm-pota-map:v2.0.2",
             "imagePullPolicy": "IfNotPresent",
             "name": "potamap",
             "ports": [

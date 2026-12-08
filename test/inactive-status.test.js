@@ -32,9 +32,15 @@ test('normalizes numeric and boolean active values and applies inactive styling'
 });
 
 test('exposes the status endpoint through the static image configuration', () => {
-    assert.match(dockerfile, /ENV POTA_STATUS_URL=https:\/\/api\.spainip\.es\/v1\/pota\/status/);
+    // The endpoint is configurable, and the template and entrypoint are what
+    // carry it into config.js. It is deliberately NOT baked in with a host: the
+    // default is this page's own origin, so an image deployed without the
+    // variable still points at the deployment it is running in rather than at
+    // whatever host was current when the image was built.
+    assert.match(appSource, /window\.POTA_STATUS_URL \|\| potaDefault\('\/api\/pota\/status'\)/);
     assert.match(configTemplate, /window\.POTA_STATUS_URL = '\$\{POTA_STATUS_URL\}'/);
     assert.match(entrypoint, /POTA_STATUS_URL/);
+    assert.doesNotMatch(dockerfile, /ENV POTA_STATUS_URL=/);
 });
 
 test('includes the inactive marker in the static build', () => {
