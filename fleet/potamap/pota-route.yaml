@@ -21,13 +21,13 @@ spec:
   entryPoints: [websecure]
   routes:
     - kind: Rule
-      match: Host(`potamap.ea7klk.es`) && PathPrefix(`/api/pota`)
+      match: Host(`potamap.ea7klk.es`) && PathPrefix(`/api/pota/`)
       priority: 200
       services:
         - name: pota-api
           port: 80
     - kind: Rule
-      match: Host(`potamap.test.ea7klk.es`) && PathPrefix(`/api/pota`)
+      match: Host(`potamap.test.ea7klk.es`) && PathPrefix(`/api/pota/`)
       priority: 200
       services:
         - name: pota-api
